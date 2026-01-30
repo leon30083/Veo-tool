@@ -53,11 +53,10 @@ export class Sora2Client {
    * Create a video generation task
    */
   async createVideoTask(request: VideoGenerationRequest): Promise<VideoGenerationResponse> {
-    const { prompt, options = {} } = request;
-    const { model = this.config.defaultModel, size = '1920x1080', seconds = 5 } = options;
+    const { prompt, model, size, seconds, platform } = request;
 
     const payload = {
-      model,
+      model: model || this.config.defaultModel,
       prompt,
       size,
       seconds,
@@ -148,13 +147,12 @@ export class ThinkingClient {
    * Analyze script and extract beats
    */
   async analyzeScript(request: ScriptAnalysisRequest): Promise<ScriptAnalysisResponse> {
-    const { script, options = {} } = request;
-    const { language = 'zh', model = this.defaultModel } = options;
+    const { script, language = 'zh' } = request;
 
     const systemPrompt = this.getScriptAnalysisPrompt(language);
     const userPrompt = `请分析以下剧本，提取出所有关键拍（Beats）：\n\n${script}`;
 
-    const response = await this.callLLM(systemPrompt, userPrompt, model);
+    const response = await this.callLLM(systemPrompt, userPrompt, this.defaultModel);
 
     // Parse JSON from response
     const content = this.extractContent(response);
@@ -166,7 +164,7 @@ export class ThinkingClient {
   /**
    * Extract characters from script
    */
-  async extractCharacters(script: string, language: 'zh' | 'en' = 'zh'): Promise<{ characters: Character[] }> {
+  async extractCharacters(script: string, language: 'zh' | 'en' | 'ja' = 'zh'): Promise<{ characters: Character[] }> {
     const systemPrompt = this.getCharacterExtractionPrompt(language);
     const userPrompt = `请从以下剧本中提取所有角色：\n\n${script}`;
 
@@ -182,7 +180,7 @@ export class ThinkingClient {
   async generateStoryboard(
     beats: unknown[],
     script: string,
-    language: 'zh' | 'en' = 'zh'
+    language: 'zh' | 'en' | 'ja' = 'zh'
   ): Promise<{ scenes: unknown[] }> {
     const systemPrompt = this.getStoryboardPrompt(language);
     const userPrompt = `请为以下剧本和Beat列表生成分镜：\n\n剧本：\n${script}\n\nBeat列表：\n${JSON.stringify(beats, null, 2)}`;
@@ -223,7 +221,7 @@ export class ThinkingClient {
     return res.choices?.[0]?.message?.content || '';
   }
 
-  private getScriptAnalysisPrompt(language: 'zh' | 'en'): string {
+  private getScriptAnalysisPrompt(language: 'zh' | 'en' | 'ja'): string {
     if (language === 'en') {
       return `You are a script analysis expert. Extract all the key beats from the given script.
 For each beat, provide:
@@ -234,6 +232,22 @@ For each beat, provide:
 - duration: Estimated duration in seconds
 
 Return the result as JSON with this structure:
+{
+  "beats": [...],
+  "total_duration": 40,
+  "beat_count": 5
+}`;
+    }
+    if (language === 'ja') {
+      return `あなたは脚本分析の専門家です。与えられた脚本からすべての重要なシーン（ビート）を抽出してください。
+各ビートには以下を含めてください：
+- index: ビート番号（1から開始）
+- time_start: 推定開始時刻（例："0s"、"10s"）
+- title: ビートの簡潔なタイトル
+- description: 何が起こるかの詳細な説明
+- duration: 推定持続時間（秒）
+
+次の構造でJSON形式で返してください：
 {
   "beats": [...],
   "total_duration": 40,
@@ -256,7 +270,7 @@ Return the result as JSON with this structure:
 }`;
   }
 
-  private getCharacterExtractionPrompt(language: 'zh' | 'en'): string {
+  private getCharacterExtractionPrompt(language: 'zh' | 'en' | 'ja'): string {
     if (language === 'en') {
       return `You are a character design expert. Extract all characters from the script.
 For each character, provide:
@@ -266,6 +280,19 @@ For each character, provide:
 - characterSheetPrompt: Detailed prompt for character reference image generation
 
 Return the result as JSON with this structure:
+{
+  "characters": [...]
+}`;
+    }
+    if (language === 'ja') {
+      return `あなたはキャラクターデザインの専門家です。脚本からすべてのキャラクターを抽出してください。
+各キャラクターには以下を含めてください：
+- name: キャラクター名
+- description: 外見の説明
+- visual_tags: ビジュアルスタイルタグ（例："若い男性"、"眼鏡"、"カジュアルウェア"）
+- characterSheetPrompt: キャラクター参照画像生成用の詳細なプロンプト
+
+次の構造でJSON形式で返してください：
 {
   "characters": [...]
 }`;
@@ -283,7 +310,7 @@ Return the result as JSON with this structure:
 }`;
   }
 
-  private getStoryboardPrompt(language: 'zh' | 'en'): string {
+  private getStoryboardPrompt(language: 'zh' | 'en' | 'ja'): string {
     if (language === 'en') {
       return `You are a storyboard artist. Generate detailed shots for each beat.
 For each shot, provide:
@@ -295,6 +322,21 @@ For each shot, provide:
 - camera_movement: Camera movement instructions (optional)
 
 Return the result as JSON with this structure:
+{
+  "scenes": [...]
+}`;
+    }
+    if (language === 'ja') {
+      return `あなたはストーリーボードアーティストです。各ビートの詳細なショットを生成してください。
+各ショットには以下を含めてください：
+- beat_index: 対応するビート番号
+- shot_type: ショットタイプ（クローズアップ、ミディアム、ワイドなど）
+- duration: ショットの持続時間（秒）
+- dialogue: セリフ（ある場合）
+- scene_description: シーンの視覚的説明
+- camera_movement: カメラワークの指示（オプション）
+
+次の構造でJSON形式で返してください：
 {
   "scenes": [...]
 }`;

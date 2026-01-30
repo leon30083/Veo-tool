@@ -95,6 +95,10 @@ export interface VideoTask {
   videoUrl?: string;
   /** Task creation timestamp */
   createdAt: string;
+  /** Progress percentage (0-100) when processing */
+  progress?: number;
+  /** Error message (if failed) */
+  error?: string;
 }
 
 // ============================================================================
@@ -173,13 +177,8 @@ export interface WorkflowState {
 export interface ScriptAnalysisRequest {
   /** Script text to analyze */
   script: string;
-  /** Options */
-  options?: {
-    /** Output language */
-    language?: 'zh' | 'en' | 'ja';
-    /** Model to use */
-    model?: string;
-  };
+  /** Output language */
+  language?: 'zh' | 'en' | 'ja';
 }
 
 /**
@@ -198,17 +197,14 @@ export interface ScriptAnalysisResponse {
 export interface VideoGenerationRequest {
   /** Generation prompt */
   prompt: string;
-  /** Options */
-  options?: {
-    /** Model to use */
-    model?: string;
-    /** Video size */
-    size?: string;
-    /** Duration in seconds */
-    seconds?: number;
-    /** Platform to use */
-    platform?: APIProviderName;
-  };
+  /** Model to use */
+  model: string;
+  /** Video size */
+  size: string;
+  /** Duration in seconds */
+  seconds: number;
+  /** Platform to use */
+  platform: APIProviderName;
 }
 
 /**
@@ -238,3 +234,54 @@ export interface TaskStatusResponse {
   /** Video URL (when completed) */
   videoUrl?: string;
 }
+
+/**
+ * Character extraction request
+ */
+export interface CharacterExtractionRequest {
+  /** Script text to extract characters from */
+  script: string;
+  /** Output language */
+  language?: 'zh' | 'en' | 'ja';
+}
+
+/**
+ * Character extraction response
+ */
+export interface CharacterExtractionResponse {
+  /** Extracted characters */
+  characters?: Character[];
+  /** Raw API response */
+  raw?: unknown;
+}
+
+/**
+ * Storyboard generation request
+ */
+export interface StoryboardGenerationRequest {
+  /** Script text */
+  script: string;
+  /** Beats to generate shots for */
+  beats: Array<{
+    index: number;
+    time_start: string;
+    title: string;
+    description: string;
+    duration: number;
+  }>;
+  /** Output language */
+  language?: 'zh' | 'en' | 'ja';
+  /** Number of shots per beat */
+  shotsPerBeat?: number;
+}
+
+/**
+ * Storyboard generation response
+ */
+export interface StoryboardGenerationResponse {
+  /** Generated scenes/shots */
+  scenes?: StoryboardScene[];
+  /** Raw API response */
+  raw?: unknown;
+}
+

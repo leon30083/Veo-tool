@@ -1,0 +1,12 @@
+{
+  "preferences": [
+    "所有示例中的敏感信息必须使用明显占位符（如 ghp_xxxxxxxxxxxxxxxxxxxx）",
+    "Windows 兼容：检测 sys.platform，使用 ASCII 符号替代 Unicode"
+  ],
+  "fixes": [
+    "诊断检查模式：返回 Tuple[str, str, str]: (status, message, solution)",
+    "Windows 输出编码：使用 io.TextIOWrapper 包装 stdout"
+  ],
+  "custom_prompts": "避免的坑：\n- ❌ 使用真实 token 作为示例\n- ❌ 忘记考虑 Windows 编码问题\n- ❌ Git 提交后才发现敏感信息泄露\n\n推荐的最佳实践：\n- ✅ 示例代码使用明显的占位符\n- ✅ 跨平台脚本使用 ASCII 符号\n- ✅ 提交前检查 git status\n- ✅ 使用诊断脚本验证环境",
+  "updated_at": "2026-01-23"
+}

@@ -1,0 +1,119 @@
+{
+  "dark_themes": {
+    "cyberpunk": {
+      "name": "赛博朋克",
+      "colors": {
+        "bg_darkest": "#0a0a0a",
+        "bg_dark": "#121212",
+        "bg_card": "#1e1e1e",
+        "bg_input": "#0d0d0d",
+        "text_primary": "#ffffff",
+        "text_secondary": "#a0a0a0",
+        "text_tertiary": "#6b6b6b",
+        "accent_primary": "#00D4FF",
+        "accent_secondary": "#FF6B35",
+        "accent_tertiary": "#00FFA3",
+        "border_default": "#2a2a2a",
+        "border_light": "#3a3a3a",
+        "success": "#00ff88",
+        "warning": "#ffaa00",
+        "error": "#ff4444"
+      },
+      "description": "深色背景配合青色/橙色强调，适合科技感应用"
+    },
+    "midnight": {
+      "name": "午夜蓝",
+      "colors": {
+        "bg_darkest": "#0a0e1a",
+        "bg_dark": "#0f172a",
+        "bg_card": "#1e293b",
+        "bg_input": "#0f172a",
+        "text_primary": "#f8fafc",
+        "text_secondary": "#94a3b8",
+        "text_tertiary": "#64748b",
+        "accent_primary": "#38bdf8",
+        "accent_secondary": "#818cf8",
+        "accent_tertiary": "#c084fc",
+        "border_default": "#334155",
+        "border_light": "#475569",
+        "success": "#22c55e",
+        "warning": "#f59e0b",
+        "error": "#ef4444"
+      },
+      "description": "深蓝背景配合蓝色/紫色强调，适合企业应用"
+    },
+    "forest": {
+      "name": "森林暗",
+      "colors": {
+        "bg_darkest": "#0a0f0a",
+        "bg_dark": "#0f1a0f",
+        "bg_card": "#1a2e1a",
+        "bg_input": "#0f1a0f",
+        "text_primary": "#f0fdf4",
+        "text_secondary": "#86efac",
+        "text_tertiary": "#4ade80",
+        "accent_primary": "#22c55e",
+        "accent_secondary": "#10b981",
+        "accent_tertiary":="#14b8a6",
+        "border_default": "#1f4437",
+        "border_light":="#2d5a45",
+        "success": "#4ade80",
+        "warning": "#fbbf24",
+        "error": "#f87171"
+      },
+      "description": "深绿背景配合绿色/青色强调，适合环保主题"
+    }
+  },
+  "light_themes": {
+    "clean": {
+      "name": "清爽白",
+      "colors": {
+        "bg_lightest": "#ffffff",
+        "bg_light": "#f8fafc",
+        "bg_card": "#ffffff",
+        "bg_input": "#f1f5f9",
+        "text_primary": "#0f172a",
+        "text_secondary": "#475569",
+        "text_tertiary": "#94a3b8",
+        "accent_primary": "#0ea5e9",
+        "accent_secondary": "#6366f1",
+        "accent_tertiary":="#8b5cf6",
+        "border_default": "#e2e8f0",
+        "border_light": "#cbd5e1",
+        "success": "#22c55e",
+        "warning": "#f59e0b",
+        "error": "#ef4444"
+      },
+      "description": "白色背景配合蓝色/紫色强调，通用简洁风格"
+    },
+    "warm": {
+      "name": "暖阳",
+      "colors": {
+        "bg_lightest": "#fffbeb",
+        "bg_light": "#fef3c7",
+        "bg_card": "#ffffff",
+        "bg_input": "#fef3c7",
+        "text_primary": "#1c1917",
+        "text_secondary": "#57534e",
+        "text_tertiary":="#a8a29e",
+        "accent_primary":="#f59e0b",
+        "accent_secondary":="#ef4444",
+        "accent_tertiary":="#ec4899",
+        "border_default":="#fde68a",
+        "border_light":="#fcd34d",
+        "success":="#22c55e",
+        "warning":="#f59e0b",
+        "error":="#ef4444"
+      },
+      "description": "米色背景配合橙/红色强调，温暖舒适"
+    }
+  },
+  "gradient_combinations": {
+    "sunset": ["from-orange-500", "to-red-500"],
+    "ocean": ["from-blue-500", "to-cyan-500"],
+    "forest": ["from-green-500", "to-emerald-500"],
+    "berry": ["from-purple-500", "to-pink-500"],
+    "cyber": ["from-cyan-500", "to-blue-500"],
+    "aurora": ["from-teal-500", "to-green-500"]
+  }
+}

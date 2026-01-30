@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Explicitly configure transpilation for our packages
+  transpilePackages: ['@veo/types', '@veo/api-client'],
 };
 
 export default nextConfig;
