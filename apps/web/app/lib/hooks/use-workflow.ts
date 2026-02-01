@@ -8,6 +8,8 @@
 import { useState, useEffect } from 'react'
 import type { ScriptBeat, StoryboardScene, Character, WorkflowStep } from '@veo/types'
 
+export type Language = 'zh' | 'en' | 'ja'
+
 const STORAGE_KEY = 'veo-workflow'
 
 /**
@@ -20,7 +22,7 @@ interface StoredWorkflowState {
   storyboard: StoryboardScene[]
   characters: Character[]
   videoTaskIds: string[]
-  language: 'zh' | 'en' | 'ja'
+  language: Language
   timestamp: number
 }
 
@@ -34,7 +36,7 @@ const defaultState: StoredWorkflowState = {
   storyboard: [],
   characters: [],
   videoTaskIds: [],
-  language: 'zh',
+  language: 'zh' as Language,
   timestamp: Date.now(),
 }
 
@@ -158,7 +160,7 @@ export function useWorkflowState() {
     setStoryboard: (storyboard: StoryboardScene[]) => update('storyboard', storyboard),
     setCharacters: (characters: Character[]) => update('characters', characters),
     setVideoTaskIds: (ids: string[]) => update('videoTaskIds', ids),
-    setLanguage: (language: 'zh' | 'en' | 'ja') => update('language', language),
+    setLanguage: (language: Language) => update('language', language),
 
     // Reset function
     reset,

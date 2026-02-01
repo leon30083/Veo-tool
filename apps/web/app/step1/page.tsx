@@ -8,6 +8,7 @@
 
 import { useState } from 'react'
 import { useWorkflowState, useWorkflowNavigation } from '@/lib/hooks/use-workflow'
+import type { Language } from '@/lib/hooks/use-workflow'
 import { backendApi } from '@/lib/api/backend'
 import { WorkflowLayout } from '@/components/WorkflowLayout'
 import { Button } from '@/components/ui'
@@ -15,7 +16,7 @@ import { BeatCard } from '@/components/workflow'
 import type { ScriptBeat } from '@veo/types'
 
 export default function Step1Page() {
-  const { script, setScript, beats, setBeats, language } = useWorkflowState()
+  const { script, setScript, beats, setBeats, language, setLanguage } = useWorkflowState()
   const { goNext } = useWorkflowNavigation()
   const [isAnalyzing, setIsAnalyzing] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -81,6 +82,7 @@ export default function Step1Page() {
               <span className="text-sm text-gray-400">语言：</span>
               <select
                 value={language}
+                onChange={(e) => setLanguage(e.target.value as Language)}
                 className="bg-[#1e1e1e] border-gray-700 text-white px-3 py-1 rounded"
               >
                 <option value="zh">中文</option>
